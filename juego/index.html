@@ -15,7 +15,7 @@
   nav, #teclas { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin: 0; padding: 0; list-style: none; color: var(--suave); }
   kbd { font: inherit; color: var(--texto); background: var(--panel); border-bottom: 2px solid #3d3468; padding: 1px 6px; }
   a { color: var(--oro); }
-  #sonido { font: inherit; color: var(--texto); background: var(--panel); border: 0; border-bottom: 2px solid #3d3468; padding: 1px 8px; cursor: pointer; }
+  #sonido, #idioma { font: inherit; color: var(--texto); background: var(--panel); border: 0; border-bottom: 2px solid #3d3468; padding: 1px 8px; cursor: pointer; }
   a:focus-visible, button:focus-visible { outline: 2px solid #7fe0e8; outline-offset: 2px; }
   #tactil { display: none; width: 100%; max-width: 640px; justify-content: space-between; align-items: end; user-select: none; -webkit-user-select: none; }
   #tactil div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -28,32 +28,34 @@
 <canvas id="pantalla" width="320" height="160" tabindex="0" role="application" aria-label="Bug Souls: juego de acción con un caballero. Se juega con el teclado o con los botones táctiles."></canvas>
 
 <div id="tactil">
-  <div><button data-t="izq" aria-label="Izquierda">◀</button><button data-t="der" aria-label="Derecha">▶</button></div>
+  <div><button data-t="izq" data-nombre="tIzq" aria-label="Izquierda">◀</button><button data-t="der" data-nombre="tDer" aria-label="Derecha">▶</button></div>
   <div>
-    <button data-t="cafe">Café</button><button data-t="salto">Saltar</button>
-    <button data-t="rodar">Rodar</button><button data-t="ataque">Atacar</button>
+    <button data-t="cafe" data-texto="tCafe">Café</button><button data-t="salto" data-texto="tSaltar">Saltar</button>
+    <button data-t="rodar" data-texto="tRodar">Rodar</button><button data-t="ataque" data-texto="tAtacar">Atacar</button>
   </div>
 </div>
 
 <ul id="teclas">
-  <li><kbd>←</kbd> <kbd>→</kbd> moverse</li>
-  <li><kbd>Espacio</kbd> saltar</li>
-  <li><kbd>J</kbd> atacar</li>
-  <li><kbd>K</kbd> rodar</li>
-  <li><kbd>E</kbd> tomar café</li>
-  <li><kbd>P</kbd> pausa</li>
-  <li><kbd>M</kbd> música y sonido</li>
+  <li><kbd>←</kbd> <kbd>→</kbd> <span data-texto="moverse">moverse</span></li>
+  <li><kbd data-texto="espacio">Espacio</kbd> <span data-texto="saltar">saltar</span></li>
+  <li><kbd>J</kbd> <span data-texto="atacar">atacar</span></li>
+  <li><kbd>K</kbd> <span data-texto="rodar">rodar</span></li>
+  <li><kbd>E</kbd> <span data-texto="cafe">tomar café</span></li>
+  <li><kbd>P</kbd> <span data-texto="pausar">pausa</span></li>
+  <li><kbd>M</kbd> <span data-texto="musica">música y sonido</span></li>
 </ul>
 
 <nav>
   <button id="sonido" type="button">Sonido</button>
-  <a href="https://github.com/ManuelBenLya">Volver a mi GitHub</a>
+  <button id="idioma" type="button" data-texto="cambia">English</button>
+  <a href="https://github.com/ManuelBenLya" data-texto="volver">Volver a mi GitHub</a>
   <a href="https://manuel-benitez.netlify.app">Portfolio</a>
   <a href="https://www.linkedin.com/in/manuel-ben%C3%ADtez-lyashenko/">LinkedIn</a>
 </nav>
 
 <script src="datos.js"></script>
 <script src="musica.js"></script>
+<script src="textos.js"></script>
 <script src="juego.js"></script>
 </body>
 </html>

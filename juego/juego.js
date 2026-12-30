@@ -15,6 +15,20 @@
   const azar = (a, b) => a + Math.random() * (b - a);
   const limita = (v, a, b) => Math.max(a, Math.min(b, v));
 
+  // ------------------------------------------------------------ idioma
+
+  // Mismo criterio que las imágenes del perfil: español (o catalán, gallego y euskera); si no, inglés
+  let idioma = /^(es|ca|gl|eu)/i.test(navigator.language || 'es') ? 'es' : 'en';
+  try { idioma = TEXTOS[localStorage.getItem('bugsouls.idioma')] ? localStorage.getItem('bugsouls.idioma') : idioma; } catch { /* sin almacenamiento */ }
+  const T = (clave) => TEXTOS[idioma][clave];
+  function traduce() {
+    document.documentElement.lang = idioma;
+    lienzo.setAttribute('aria-label', T('pagina'));
+    for (const e of document.querySelectorAll('[data-texto]')) e.textContent = T(e.dataset.texto);
+    for (const e of document.querySelectorAll('[data-nombre]')) e.setAttribute('aria-label', T(e.dataset.nombre));
+    rotulaSonido();
+  }
+
   // ------------------------------------------------------------ dibujo
 
   /** Dibuja un sprite con (x, y) en la esquina de su celda. */
@@ -75,7 +89,6 @@
   // ------------------------------------------------------------ sonido (sintetizado)
 
   // Tres posiciones, con la tecla M o el botón: todo, solo efectos o silencio
-  const NIVELES = ['música y efectos', 'solo efectos', 'silencio'];
   const VOL_MUSICA = 0.75, VOL_EFECTOS = 1.5;
   let audio = null, salida = null, busMusica = null, musica = null, nivel = 0;
   try { nivel = Number(localStorage.getItem('bugsouls.sonido')) % 3 || 0; } catch { /* sin almacenamiento */ }
@@ -95,7 +108,7 @@
   }
 
   const botonSonido = document.getElementById('sonido');
-  const rotulaSonido = () => { botonSonido.textContent = `Sonido: ${NIVELES[nivel]}`; };
+  const rotulaSonido = () => { botonSonido.textContent = `${T('sonido')}: ${T('niveles')[nivel]}`; };
   function cambiaSonido() {
     nivel = (nivel + 1) % 3;
     if (busMusica) busMusica.gain.setTargetAtTime(nivel === 0 ? VOL_MUSICA : 0, audio.currentTime, 0.03);
@@ -103,7 +116,14 @@
     rotulaSonido();
   }
   botonSonido.addEventListener('click', () => { enciendeAudio(); cambiaSonido(); botonSonido.blur(); });
-  rotulaSonido();
+  const botonIdioma = document.getElementById('idioma');
+  botonIdioma.addEventListener('click', () => {
+    idioma = idioma === 'es' ? 'en' : 'es';
+    try { localStorage.setItem('bugsouls.idioma', idioma); } catch { /* sin almacenamiento */ }
+    traduce();
+    botonIdioma.blur();
+  });
+  traduce();
 
   /** La canción depende de lo que esté pasando. */
   function eligeMusica() {
@@ -217,7 +237,7 @@
   function empezar() {
     Object.assign(juego, { modo: 'juego', reloj: 0, muertes: 0, encendida: false, cartel: null, pausa: false });
     colocar();
-    anuncia('El Abismo está lleno de errores', CLARO, 130);
+    anuncia(T('inicio'), CLARO, 130);
   }
 
   const anuncia = (texto, color, dura) => { juego.cartel = { texto, color, dura, t: 0 }; };
@@ -247,7 +267,7 @@
       j.estado = 'muerto'; j.t = 0; j.vx = 0;
       juego.muertes++;
       suena.muerte();
-      anuncia('HAS MUERTO', ROJO, 170);
+      anuncia(T('muerte'), ROJO, 170);
     }
     return true;
   }
@@ -365,7 +385,7 @@
 
   function despiertaJefe() {
     juego.jefe = { x: MUNDO - 60, y: PISO, vx: 0, vy: 0, vida: VIDA_JEFE, estado: 'camina', t: 0, mira: -1, destello: 0, ultimo: '' };
-    anuncia('EL SERVIDOR CAÍDO', ORO, 120);
+    anuncia(T('jefe'), ORO, 120);
     suena.aviso();
   }
 
@@ -435,7 +455,7 @@
       juego.mejor = s;
       try { localStorage.setItem('bugsouls.mejor', String(s)); } catch { /* sin almacenamiento */ }
     }
-    anuncia('BUG RESUELTO', ORO, 200);
+    anuncia(T('victoria'), ORO, 200);
     suena.victoria();
   }
 
@@ -461,7 +481,7 @@
       if (!juego.encendida && Math.abs(j.x - HOGUERA) < 26 && j.estado !== 'muerto') {
         juego.encendida = true;
         j.vida = 100; j.cafes = 3;
-        anuncia('HOGUERA ENCENDIDA', ORO, 120);
+        anuncia(T('hoguera'), ORO, 120);
         salpica(HOGUERA, PISO - 12, ORO, 24, 2.4);
         suena.hoguera();
       }
@@ -530,7 +550,7 @@
       const [, , w] = ATLAS.titulo;
       pinta('titulo', (W - w) / 2 - ATLAS.titulo[4], 0);
       if (parpadeo) escribe('> PRESS START', W / 2, 38, CLARO, 0.5);
-      if (juego.mejor) escribe(`Mejor tiempo: ${reloj(juego.mejor)}`, W / 2, 146, ORO, 0.5);
+      if (juego.mejor) escribe(`${T('mejor')}: ${reloj(juego.mejor)}`, W / 2, 146, ORO, 0.5);
       return;
     }
 
@@ -619,15 +639,15 @@
     if (juego.modo === 'victoria' && juego.finT > 200) {
       caja(50, 40, 220, 78, '#a8792c');
       caja(51, 41, 218, 76, '#16122b');
-      escribe('¡Gracias por jugar!', W / 2, 44, ORO, 0.5);
-      escribe(`Tiempo: ${reloj(juego.reloj / 60)} · Muertes: ${juego.muertes}`, W / 2, 60, CLARO, 0.5);
-      escribe(juego.record ? '¡Nuevo récord!' : `Mejor tiempo: ${reloj(juego.mejor)}`, W / 2, 74, '#7fe0e8', 0.5);
-      if (parpadeo) escribe('> Jugar otra vez', W / 2, 96, CLARO, 0.5);
+      escribe(T('gracias'), W / 2, 44, ORO, 0.5);
+      escribe(`${T('tiempo')}: ${reloj(juego.reloj / 60)} · ${T('muertes')}: ${juego.muertes}`, W / 2, 60, CLARO, 0.5);
+      escribe(juego.record ? T('record') : `${T('mejor')}: ${reloj(juego.mejor)}`, W / 2, 74, '#7fe0e8', 0.5);
+      if (parpadeo) escribe(`> ${T('otra')}`, W / 2, 96, CLARO, 0.5);
     }
     if (juego.pausa) {
       caja(0, 0, W, H, 'rgba(11,9,22,.6)');
-      escribe('PAUSA', W / 2, 56, ORO, 0.5, 2);
-      escribe('Pulsa una tecla para seguir', W / 2, 86, CLARO, 0.5);
+      escribe(T('pausa'), W / 2, 56, ORO, 0.5, 2);
+      escribe(T('seguir'), W / 2, 86, CLARO, 0.5);
     }
   }
 
@@ -656,5 +676,5 @@
   hoja.onload = () => { pintaTodo(); requestAnimationFrame((t) => { antes = t; bucle(t); }); };
   hoja.src = 'hoja.png';
 
-  window.bugSouls = { juego, tecla, aprieta, paso, pinta: pintaTodo, suena: () => [musica && musica.actual, NIVELES[nivel]] }; // para probarlo desde la consola
+  window.bugSouls = { juego, tecla, aprieta, paso, pinta: pintaTodo, suena: () => [musica && musica.actual, T('niveles')[nivel]] }; // para probarlo desde la consola
 })();
