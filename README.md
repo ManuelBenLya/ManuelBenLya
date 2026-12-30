@@ -20,7 +20,7 @@
 
 **SMI** · [Código](https://github.com/ManuelBenLya/SMI) · [Probar](https://tfg-sigma-jet.vercel.app/)
 
-<a href="https://github.com/ManuelBenLya/youtucli"><img src="assets/mision-youtucli.svg" width="840" alt="youtucli, misión secundaria: YouTube Music y pódcast sin salir de la terminal. En pausa usa unos 14 MB de memoria y nada de CPU. Rust, ratatui, mpv, yt-dlp y Linux."></a>
+<a href="https://github.com/ManuelBenLya/youtucli"><img src="assets/mision-youtucli.svg" width="840" alt="youtucli, misión secundaria: YouTube Music y pódcast sin salir de la terminal. En pausa usa unos 14 MB de memoria y nada de CPU. Rust, ratatui, mpv y yt-dlp."></a>
 
 **youtucli** · [Código](https://github.com/ManuelBenLya/youtucli)
 
