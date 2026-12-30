@@ -24,7 +24,7 @@
 
 **youtucli** · [Código](https://github.com/ManuelBenLya/youtucli)
 
-<picture><img src="assets/inventario.svg" width="840" alt="Inventario: Python, Java, C/C++, SQL, TypeScript, Rust, dbt, DuckDB, Airflow, PySpark, pandas, AWS, FastAPI, Spring, PostgreSQL, Docker, Linux y Git."></picture>
+<picture><img src="assets/inventario.svg" width="840" alt="Inventario: Python, machine learning, agentes de IA, línea de comandos, SQL, C/C++, dbt, DuckDB, Airflow, Kafka, PySpark, pandas, AWS, FastAPI, PostgreSQL, Docker, Linux y Git."></picture>
 
 <a href="https://www.linkedin.com/in/manuel-ben%C3%ADtez-lyashenko/"><img src="assets/pie.svg" width="840" alt="Partida guardada. ¿Formamos equipo?"></a>
 
