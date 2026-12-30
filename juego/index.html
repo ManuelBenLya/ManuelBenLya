@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bug Souls · Manuel Benítez</title>
+<meta name="description" content="Un minijuego pixel art: un caballero contra los errores del Abismo.">
+<link rel="icon" href="data:,">
+<style>
+  :root { color-scheme: dark; --oro: #ffd166; --texto: #f5f0e6; --suave: #a6a3c4; --panel: #221c40; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; background: #0b0916; color: var(--texto); font: 15px/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace; }
+  body { min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 12px; }
+  canvas { display: block; image-rendering: pixelated; background: #120f2c; outline: 3px solid #a8792c; outline-offset: 3px; cursor: pointer; touch-action: none; }
+  nav, #teclas { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin: 0; padding: 0; list-style: none; color: var(--suave); }
+  kbd { font: inherit; color: var(--texto); background: var(--panel); border-bottom: 2px solid #3d3468; padding: 1px 6px; }
+  a { color: var(--oro); }
+  a:focus-visible, button:focus-visible { outline: 2px solid #7fe0e8; outline-offset: 2px; }
+  #tactil { display: none; width: 100%; max-width: 640px; justify-content: space-between; align-items: end; user-select: none; -webkit-user-select: none; }
+  #tactil div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  #tactil button { width: 68px; height: 56px; font: inherit; font-size: 13px; color: var(--texto); background: var(--panel); border: 2px solid #a8792c; border-radius: 0; touch-action: none; }
+  #tactil button.pulsado { background: #a8792c; color: #0b0916; }
+  @media (pointer: coarse) { #tactil { display: flex; } #teclas { display: none; } }
+</style>
+</head>
+<body>
+<canvas id="pantalla" width="320" height="160" tabindex="0" role="application" aria-label="Bug Souls: juego de acción con un caballero. Se juega con el teclado o con los botones táctiles."></canvas>
+
+<div id="tactil">
+  <div><button data-t="izq" aria-label="Izquierda">◀</button><button data-t="der" aria-label="Derecha">▶</button></div>
+  <div>
+    <button data-t="cafe">Café</button><button data-t="salto">Saltar</button>
+    <button data-t="rodar">Rodar</button><button data-t="ataque">Atacar</button>
+  </div>
+</div>
+
+<ul id="teclas">
+  <li><kbd>←</kbd> <kbd>→</kbd> moverse</li>
+  <li><kbd>Espacio</kbd> saltar</li>
+  <li><kbd>J</kbd> atacar</li>
+  <li><kbd>K</kbd> rodar</li>
+  <li><kbd>E</kbd> tomar café</li>
+  <li><kbd>P</kbd> pausa</li>
+  <li><kbd>M</kbd> sonido</li>
+</ul>
+
+<nav>
+  <a href="https://github.com/ManuelBenLya">Volver a mi GitHub</a>
+  <a href="https://manuel-benitez.netlify.app">Portfolio</a>
+  <a href="https://www.linkedin.com/in/manuel-ben%C3%ADtez-lyashenko/">LinkedIn</a>
+</nav>
+
+<script src="datos.js"></script>
+<script src="juego.js"></script>
+</body>
+</html>

@@ -1,14 +1,14 @@
 <div align="center">
 
-<img src="assets/portada.svg" width="840" alt="Manuel Benítez Lyashenko, ingeniero informático: datos, IA y software. Escena pixel art de noche: un mago con portátil junto a una hoguera, con un pingüino y un cangrejo.">
+<a href="https://manuelbenlya.github.io/ManuelBenLya/juego/"><img src="assets/portada.svg" width="840" alt="Manuel Benítez Lyashenko, ingeniero informático: datos, IA y software. Escena pixel art de noche: un caballero de armadura oscura y capa azul, con su mandoble, junto a una hoguera y un pingüino. Pulsa para jugar a Bug Souls."></a>
 
 <a href="https://manuel-benitez.netlify.app"><img src="assets/boton-portfolio.svg" width="270" alt="Ver mi portfolio"></a>
 <a href="https://manuel-benitez.netlify.app/interactivo"><img src="assets/boton-3d.svg" width="270" alt="Portfolio interactivo en 3D"></a>
 <a href="https://www.linkedin.com/in/manuel-ben%C3%ADtez-lyashenko/"><img src="assets/boton-linkedin.svg" width="270" alt="LinkedIn"></a>
 
-<img src="assets/dialogo.svg" width="840" alt="¡Hola, viajero! Soy Manuel. Acabo de terminar Ingeniería Informática en Córdoba y busco mi primera gran aventura en datos, IA o ingeniería de software.">
+<picture><img src="assets/dialogo.svg" width="840" alt="¡Hola, viajero! Soy Manuel. Acabo de terminar Ingeniería Informática en Córdoba y busco mi primera gran aventura en datos, IA o ingeniería de software."></picture>
 
-<img src="assets/ficha.svg" width="840" alt="Ficha de personaje. Clase: ingeniero informático. Origen: Córdoba, España. Gremio: Universidad de Córdoba. Logro: grado con un 8,1 y TFG con un 9,0. Modo: remoto o presencial.">
+<picture><img src="assets/ficha.svg" width="840" alt="Ficha de personaje. Clase: ingeniero informático. Origen: Córdoba, España. Gremio: Universidad de Córdoba. Logro: grado con un 8,1 y TFG con un 9,0. Modo: remoto o presencial."></picture>
 
 ## Diario de misiones
 
@@ -24,7 +24,7 @@
 
 **youtucli** · [Código](https://github.com/ManuelBenLya/youtucli)
 
-<img src="assets/inventario.svg" width="840" alt="Inventario: Python, Java, C/C++, SQL, TypeScript, Rust, dbt, DuckDB, Airflow, PySpark, pandas, AWS, FastAPI, Spring, PostgreSQL, Docker, Linux y Git.">
+<picture><img src="assets/inventario.svg" width="840" alt="Inventario: Python, Java, C/C++, SQL, TypeScript, Rust, dbt, DuckDB, Airflow, PySpark, pandas, AWS, FastAPI, Spring, PostgreSQL, Docker, Linux y Git."></picture>
 
 <a href="https://www.linkedin.com/in/manuel-ben%C3%ADtez-lyashenko/"><img src="assets/pie.svg" width="840" alt="Partida guardada. ¿Formamos equipo?"></a>
 
