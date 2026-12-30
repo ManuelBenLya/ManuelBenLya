@@ -15,6 +15,7 @@
   nav, #teclas { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin: 0; padding: 0; list-style: none; color: var(--suave); }
   kbd { font: inherit; color: var(--texto); background: var(--panel); border-bottom: 2px solid #3d3468; padding: 1px 6px; }
   a { color: var(--oro); }
+  #sonido { font: inherit; color: var(--texto); background: var(--panel); border: 0; border-bottom: 2px solid #3d3468; padding: 1px 8px; cursor: pointer; }
   a:focus-visible, button:focus-visible { outline: 2px solid #7fe0e8; outline-offset: 2px; }
   #tactil { display: none; width: 100%; max-width: 640px; justify-content: space-between; align-items: end; user-select: none; -webkit-user-select: none; }
   #tactil div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -41,16 +42,18 @@
   <li><kbd>K</kbd> rodar</li>
   <li><kbd>E</kbd> tomar café</li>
   <li><kbd>P</kbd> pausa</li>
-  <li><kbd>M</kbd> sonido</li>
+  <li><kbd>M</kbd> música y sonido</li>
 </ul>
 
 <nav>
+  <button id="sonido" type="button">Sonido</button>
   <a href="https://github.com/ManuelBenLya">Volver a mi GitHub</a>
   <a href="https://manuel-benitez.netlify.app">Portfolio</a>
   <a href="https://www.linkedin.com/in/manuel-ben%C3%ADtez-lyashenko/">LinkedIn</a>
 </nav>
 
 <script src="datos.js"></script>
+<script src="musica.js"></script>
 <script src="juego.js"></script>
 </body>
 </html>

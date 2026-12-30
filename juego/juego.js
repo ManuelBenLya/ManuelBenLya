@@ -74,16 +74,58 @@
 
   // ------------------------------------------------------------ sonido (sintetizado)
 
-  let audio = null, mudo = false;
+  // Tres posiciones, con la tecla M o el botón: todo, solo efectos o silencio
+  const NIVELES = ['música y efectos', 'solo efectos', 'silencio'];
+  const VOL_MUSICA = 0.75, VOL_EFECTOS = 1.5;
+  let audio = null, salida = null, busMusica = null, musica = null, nivel = 0;
+  try { nivel = Number(localStorage.getItem('bugsouls.sonido')) % 3 || 0; } catch { /* sin almacenamiento */ }
+
+  function enciendeAudio() {
+    const Contexto = window.AudioContext || window.webkitAudioContext;
+    if (!audio && Contexto) {
+      audio = new Contexto();
+      salida = audio.createDynamicsCompressor(); // evita que sature cuando coinciden música y golpes
+      salida.connect(audio.destination);
+      busMusica = audio.createGain();
+      busMusica.gain.value = nivel === 0 ? VOL_MUSICA : 0;
+      busMusica.connect(salida);
+      musica = crearMusica(audio, busMusica);
+    }
+    if (audio && audio.state === 'suspended') audio.resume();
+  }
+
+  const botonSonido = document.getElementById('sonido');
+  const rotulaSonido = () => { botonSonido.textContent = `Sonido: ${NIVELES[nivel]}`; };
+  function cambiaSonido() {
+    nivel = (nivel + 1) % 3;
+    if (busMusica) busMusica.gain.setTargetAtTime(nivel === 0 ? VOL_MUSICA : 0, audio.currentTime, 0.03);
+    try { localStorage.setItem('bugsouls.sonido', String(nivel)); } catch { /* sin almacenamiento */ }
+    rotulaSonido();
+  }
+  botonSonido.addEventListener('click', () => { enciendeAudio(); cambiaSonido(); botonSonido.blur(); });
+  rotulaSonido();
+
+  /** La canción depende de lo que esté pasando. */
+  function eligeMusica() {
+    if (!musica || juego.pausa) return;
+    const { modo, jefe, jugador } = juego;
+    let cual = null;
+    if (modo === 'victoria') cual = juego.finT > 150 ? 'hoguera' : null;
+    else if (modo === 'juego' && jugador.estado !== 'muerto') cual = jefe ? 'jefe' : juego.encendida ? 'hoguera' : 'abismo';
+    musica.prisa = jefe && modo === 'juego' && jefe.vida <= VIDA_JEFE / 2 ? 1.12 : 1;
+    musica.pon(cual);
+    musica.tic();
+  }
+
   function nota(frec, dur, tipo = 'square', vol = 0.05, hasta = frec, espera = 0) {
-    if (!audio || mudo) return;
+    if (!audio || nivel === 2) return;
     const t = audio.currentTime + espera, o = audio.createOscillator(), g = audio.createGain();
     o.type = tipo;
     o.frequency.setValueAtTime(frec, t);
     o.frequency.exponentialRampToValueAtTime(Math.max(20, hasta), t + dur);
-    g.gain.setValueAtTime(vol, t);
+    g.gain.setValueAtTime(vol * VOL_EFECTOS, t);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    o.connect(g).connect(audio.destination);
+    o.connect(g).connect(salida);
     o.start(t); o.stop(t + dur);
   }
   const suena = {
@@ -110,11 +152,8 @@
   const tecla = {};   // lo que está apretado
   const pedido = {};  // pulsaciones recientes: se guardan unos fotogramas para que ninguna se pierda
   function aprieta(t) {
-    if (!audio && (window.AudioContext || window.webkitAudioContext)) {
-      audio = new (window.AudioContext || window.webkitAudioContext)();
-    }
-    if (audio && audio.state === 'suspended') audio.resume();
-    if (t === 'mudo') { mudo = !mudo; return; }
+    enciendeAudio();
+    if (t === 'mudo') { cambiaSonido(); return; }
     if (t === 'pausa') { if (juego.modo === 'juego') juego.pausa = !juego.pausa; return; }
     if (juego.pausa) { juego.pausa = false; return; }
     if (!tecla[t]) pedido[t] = 9;
@@ -128,7 +167,7 @@
     const esperando = juego.pausa || juego.modo === 'titulo';
     const t = TECLAS[e.code] || (esperando && e.key.length === 1 ? 'start' : null); // cualquier letra vale
     if (!t) return;
-    if (e.target.closest && e.target.closest('a') && t === 'start') return; // Enter sobre un enlace: abrirlo
+    if (e.target.closest && e.target.closest('a, button') && (t === 'start' || t === 'salto')) return; // que el enlace o botón haga lo suyo
     e.preventDefault();
     if (!e.repeat) aprieta(t);
   });
@@ -566,7 +605,6 @@
     }
     ctx.globalAlpha = 1;
     escribe(reloj(juego.reloj / 60), W - 8, 5, CLARO, 1);
-    if (mudo) escribe('Sin sonido', W - 8, 17, '#a6a3c4', 1);
     if (b && b.estado !== 'cae') barra(60, H - 10, 200, b.vida / VIDA_JEFE, ROJO, '#9b2335');
 
     const c = juego.cartel;
@@ -611,11 +649,12 @@
     resto = Math.min(resto + (ahora - antes) / 1000, 0.1);
     antes = ahora;
     while (resto >= 1 / 60) { paso(); resto -= 1 / 60; }
+    eligeMusica();
     pintaTodo();
     requestAnimationFrame(bucle);
   }
   hoja.onload = () => { pintaTodo(); requestAnimationFrame((t) => { antes = t; bucle(t); }); };
   hoja.src = 'hoja.png';
 
-  window.bugSouls = { juego, tecla, aprieta, paso, pinta: pintaTodo }; // para probarlo desde la consola
+  window.bugSouls = { juego, tecla, aprieta, paso, pinta: pintaTodo, suena: () => [musica && musica.actual, NIVELES[nivel]] }; // para probarlo desde la consola
 })();
