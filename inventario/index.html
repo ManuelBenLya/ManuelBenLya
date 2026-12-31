@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inventario · Manuel Benítez</title>
+<meta name="description" content="Mis habilidades en un inventario de videojuego pixel art: qué es cada objeto y qué he hecho con él.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="objetos.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main>
+  <section id="inventario" aria-labelledby="titulo">
+    <h1 id="titulo" data-texto="titulo">Inventario</h1>
+    <p id="ayuda" data-texto="ayuda">Señala un objeto para ver su ficha.</p>
+    <div id="tablero">
+      <ul id="rejilla"></ul>
+      <svg id="cursor" viewBox="0 0 26 26" aria-hidden="true">
+        <path fill="#0b0916" d="M0 0h8v3h-5v5h-3zM18 0h8v8h-3v-5h-5zM0 18h3v5h5v3h-8zM23 18h3v8h-8v-3h5z"/>
+        <path fill="#ffd166" d="M1 1h7v1h-6v6h-1zM18 1h7v7h-1v-6h-6zM1 18h1v6h6v1h-7zM24 18h1v7h-7v-1h6z"/>
+      </svg>
+      <div id="ficha" role="tooltip" hidden>
+        <div class="cabeza"><span id="retrato"></span><div><strong id="nombre"></strong><em id="tipo"></em></div></div>
+        <p id="texto"></p>
+        <ul id="etiquetas" class="etiquetas"></ul>
+      </div>
+    </div>
+  </section>
+</main>
+<nav>
+  <button id="idioma" type="button" data-texto="cambia">English</button>
+  <a href="../juego/" data-texto="jugar">Jugar a Bug Souls</a>
+  <a href="https://github.com/ManuelBenLya" data-texto="volver">Volver a mi GitHub</a>
+  <a href="https://manuel-benitez.netlify.app">Portfolio</a>
+  <a href="https://www.linkedin.com/in/manuel-ben%C3%ADtez-lyashenko/">LinkedIn</a>
+</nav>
+<script src="objetos.js"></script>
+<script src="inventario.js"></script>
+</body>
+</html>

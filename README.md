@@ -26,7 +26,7 @@
 
 <a href="https://github.com/ManuelBenLya/youtucli"><img src="assets/boton-codigo.svg" width="132" alt="Código de youtucli / youtucli code"></a>
 
-<picture><img src="assets/inventario.svg" width="840" alt="Inventario: Python, machine learning, agentes de IA, línea de comandos, SQL, C/C++, dbt, DuckDB, Airflow, Kafka, PySpark, pandas, AWS, FastAPI, PostgreSQL, Docker, Linux y Git."></picture>
+<a href="https://manuelbenlya.github.io/ManuelBenLya/inventario/"><img src="assets/inventario-vivo.svg" width="840" alt="Inventario: Python, machine learning, agentes de IA, línea de comandos, SQL, C/C++, dbt, DuckDB, Airflow, Kafka, PySpark, pandas, AWS, FastAPI, PostgreSQL, Docker, Linux y Git. Pulsa para abrir la versión interactiva."></a>
 
 <a href="https://www.linkedin.com/in/manuel-ben%C3%ADtez-lyashenko/"><img src="assets/pie.svg" width="840" alt="Partida guardada. ¿Formamos equipo?"></a>
 

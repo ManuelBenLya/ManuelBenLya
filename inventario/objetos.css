@@ -1,0 +1,46 @@
+/* Generado por generador/pagina.py: no editar a mano */
+@keyframes ojo-guinio{0%{opacity:1}26.316%{opacity:0}}
+.ojo-guinio{opacity:0;animation:ojo-guinio 2.3s step-end infinite}@keyframes ojo-medio{0%{opacity:0}26.316%{opacity:1}31.579%{opacity:0}94.737%{opacity:1}}
+.ojo-medio{opacity:0;animation:ojo-medio 2.3s step-end infinite}@keyframes ojo-abierto{0%{opacity:0}31.579%{opacity:1}94.737%{opacity:0}}
+.ojo-abierto{opacity:1;animation:ojo-abierto 2.3s step-end infinite}
+@keyframes repta{0%,100%{transform:skewX(0)}25%{transform:skewX(10deg)}75%{transform:skewX(-10deg)}}
+@keyframes brilla{0%,100%{filter:drop-shadow(0 0 0 #a78bfa)}50%{filter:drop-shadow(0 0 3px #a78bfa)}}
+@keyframes chispea{0%{opacity:1}50%{opacity:.15}}
+@keyframes salta{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes balancea{0%,100%{transform:rotate(0)}25%{transform:rotate(7deg)}75%{transform:rotate(-7deg)}}
+@keyframes taja{0%,100%{transform:rotate(0)}30%,45%{transform:rotate(-40deg)}60%,75%{transform:rotate(18deg)}}
+@keyframes gira{to{transform:rotate(360deg)}}
+@keyframes encaja{0%{transform:rotate(0)}15%,25%{transform:rotate(90deg)}40%,50%{transform:rotate(180deg)}65%,75%{transform:rotate(270deg)}90%,100%{transform:rotate(360deg)}}
+@keyframes cabecea{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(6deg)}}
+@keyframes ondea{0%,100%{transform:translateX(0)}25%{transform:translateX(-1px)}75%{transform:translateX(1px)}}
+@keyframes vuela{0%{transform:translate(0,0);opacity:1}45%{transform:translate(9px,-3px);opacity:0}50%{transform:translate(-6px,2px);opacity:0}100%{transform:translate(0,0);opacity:1}}
+@keyframes destella{0%,100%{transform:rotate(0) scale(1);filter:drop-shadow(0 0 0 #f5853f)}50%{transform:rotate(36deg) scale(1.15);filter:drop-shadow(0 0 2px #f5853f)}}
+@keyframes rueda{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+@keyframes flota{0%,100%{transform:translateY(0)}25%{transform:translateY(-2px)}75%{transform:translateY(1px)}}
+@keyframes chisporrotea{0%,100%{transform:translate(0,0);filter:drop-shadow(0 0 0 #7fe0e8)}20%{transform:translate(1px,0)}40%{transform:translate(-1px,1px);filter:drop-shadow(0 0 3px #7fe0e8)}60%{transform:translate(1px,-1px)}80%{transform:translate(-1px,0)}}
+@keyframes sacude{0%,100%{transform:rotate(0)}25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
+@keyframes nada{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(-1px,-1px) rotate(-5deg)}75%{transform:translate(1px,1px) rotate(5deg)}}
+@keyframes camina{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
+@keyframes ilumina{0%,100%{filter:brightness(1) drop-shadow(0 0 0 #ffd166)}50%{filter:brightness(1.35) drop-shadow(0 0 3px #ffd166)}}
+.anima .obj-python{transform-box:view-box;transform-origin:8px 14px;animation:repta .9s steps(3) var(--veces, infinite)}
+.anima .obj-ml{animation:brilla 1.8s steps(6) var(--veces, infinite)}
+.anima .obj-ml>[fill="#7fe0e8"]{animation:chispea .6s step-end var(--veces, infinite)}
+.anima .obj-ml>[fill="#ffd166"]{animation:chispea .9s step-end var(--veces, infinite)}
+.anima .obj-agentes{animation:salta .6s steps(3) var(--veces, infinite)}
+.anima .obj-cli>[fill="#f5f0e6"]{animation:chispea .9s step-end var(--veces, infinite)}
+.anima .obj-sql{transform-box:view-box;transform-origin:8px 1px;animation:balancea 1.2s steps(3) var(--veces, infinite)}
+.anima .obj-cpp{transform-box:view-box;transform-origin:3px 13px;animation:taja 1.2s steps(3) var(--veces, infinite)}
+.anima .obj-dbt{transform-box:view-box;transform-origin:8px 8px;animation:encaja 3.6s steps(3) var(--veces, infinite)}
+.anima .obj-duckdb>:not([fill="#4aa3f0"]){transform-box:view-box;transform-origin:8px 13px;animation:cabecea 1.2s steps(3) var(--veces, infinite)}
+.anima .obj-duckdb>[fill="#4aa3f0"]{animation:ondea .9s steps(2) var(--veces, infinite)}
+.anima .obj-airflow{transform-box:view-box;transform-origin:8px 8px;animation:gira .9s steps(8) var(--veces, infinite)}
+.anima .obj-kafka>:not([fill="#7fe0e8"]){animation:vuela 1.2s steps(5) var(--veces, infinite)}
+.anima .obj-kafka>[fill="#7fe0e8"]{animation:chispea .3s step-end var(--veces, infinite)}
+.anima .obj-pyspark{transform-box:view-box;transform-origin:8px 8px;animation:destella .9s steps(4) var(--veces, infinite)}
+.anima .obj-pandas{transform-box:view-box;transform-origin:8px 8px;animation:rueda 1.2s steps(8) var(--veces, infinite)}
+.anima .obj-aws{animation:flota 1.8s steps(2) var(--veces, infinite)}
+.anima .obj-fastapi{animation:chisporrotea .6s steps(1) var(--veces, infinite)}
+.anima .obj-postgresql{transform-box:view-box;transform-origin:8px 5px;animation:sacude .9s steps(3) var(--veces, infinite)}
+.anima .obj-docker{transform-box:view-box;transform-origin:8px 9px;animation:nada 1.8s steps(3) var(--veces, infinite)}
+.anima .obj-linux{transform-box:view-box;transform-origin:8px 16px;animation:camina .9s steps(3) var(--veces, infinite)}
+.anima .obj-git{animation:ilumina 1.2s steps(4) var(--veces, infinite)}

@@ -1,0 +1,65 @@
+:root {
+  color-scheme: dark light;
+  --fondo: #0b0916; --panel: #16122b; --texto: #f5f0e6; --suave: #a6a3c4; --oro: #ffd166; --filo: #a8792c; --chapa: #221c40; --lila: #cba6f7;
+  --mono: ui-monospace, "Cascadia Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: light) {
+  :root { --fondo: #e9e4f5; --panel: #fbf9ff; --texto: #1d1836; --suave: #5a5480; --oro: #7a4f00; --chapa: #ece6fa; --lila: #5b3a9e; }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+  padding: 24px 12px; background: var(--fondo); color: var(--texto); font: 15px/1.5 var(--mono); }
+main { width: 100%; max-width: 760px; }
+ul { margin: 0; padding: 0; list-style: none; }
+
+/* La ventana */
+#inventario { container: inventario / inline-size; padding: 0 14px 12px; background: var(--panel); border: 3px solid var(--filo); box-shadow: 0 0 0 3px #0b0916; }
+h1 { width: max-content; margin: -14px 0 0 6px; padding: 1px 14px; font: 700 17px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase;
+  color: #0b0916; background: #ffd166; box-shadow: inset 0 -3px #a8792c, 0 0 0 3px #0b0916; }
+#ayuda { margin: 14px 6px 10px; color: var(--suave); font-size: 13px; }
+
+/* --px es lo que mide un píxel del dibujo; siempre entero */
+#tablero { --px: 4px; position: relative; }
+#rejilla { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.objeto { display: flex; flex-direction: column; align-items: center; gap: 9px; width: 100%; height: 100%; padding: 12px 0; border: 0; background: none;
+  color: var(--suave); font: 11.5px/1.2 var(--mono); letter-spacing: .02em; text-transform: uppercase; cursor: default; outline: 0;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.casilla { display: grid; place-items: center; width: calc(20 * var(--px)); height: calc(20 * var(--px)); background: #221c40;
+  box-shadow: inset calc(-1 * var(--px)) calc(-1 * var(--px)) #3d3468, 0 0 0 2px #0b0916; }
+.objeto.elegido { color: var(--texto); }
+.objeto:hover .casilla, .objeto:focus-visible .casilla { background: #2c2453; }
+.nombre { white-space: nowrap; }
+.icono { display: block; width: calc(16 * var(--px)); height: calc(16 * var(--px)); overflow: visible; shape-rendering: crispEdges; }
+#cursor { position: absolute; left: 0; top: 0; width: calc(26 * var(--px)); height: calc(26 * var(--px)); pointer-events: none; shape-rendering: crispEdges;
+  transform: translate(calc(var(--x, 0px) - 3 * var(--px)), calc(var(--y, 0px) - 3 * var(--px))); }
+.hueco { display: none; }
+
+@container inventario (max-width: 579.98px) { #tablero { --px: 3px; } }
+@container inventario (max-width: 399.98px) {
+  #rejilla { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .objeto { font-size: 10px; letter-spacing: 0; }
+  .hueco { display: flex; }
+}
+
+/* La ficha: cuadro de diálogo, oscuro en los dos temas */
+#ficha { position: absolute; z-index: 2; width: min(370px, 100%); padding: 12px 14px 13px; background: #16122b; color: #f5f0e6; border: 2px solid #ffd166;
+  outline: 2px solid #0b0916; pointer-events: none; animation: asoma .18s steps(3) both; }
+@keyframes asoma { 0% { transform: translateY(9px); opacity: 0; } 70% { transform: translateY(-3px); opacity: 1; } 100% { transform: translateY(0); opacity: 1; } }
+@media (hover: none) { #ficha { pointer-events: auto; } }
+.cabeza { display: flex; align-items: center; gap: 12px; }
+#retrato { --px: 2px; flex: none; }
+#nombre, #tipo { display: block; }
+#nombre { font-size: 16px; line-height: 1.3; }
+#tipo { font-size: 11.5px; line-height: 1.4; font-style: normal; letter-spacing: .03em; text-transform: uppercase; color: #ffd166; }
+#texto { margin: 9px 0 0; font: 14px/1.5 system-ui, sans-serif; color: #d9d5ea; }
+.etiquetas { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.etiquetas:empty { display: none; }
+.etiquetas li { padding: 1px 7px; font-size: 12px; background: #221c40; color: #ffd166; border-bottom: 2px solid currentColor; }
+
+nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; }
+nav a { color: var(--oro); }
+nav button { font: inherit; color: var(--texto); background: var(--chapa); border: 0; border-bottom: 2px solid #3d3468; padding: 1px 8px; cursor: pointer; }
+nav :focus-visible { outline: 2px solid var(--lila); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
